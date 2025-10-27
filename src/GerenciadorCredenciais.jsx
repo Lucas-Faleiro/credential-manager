@@ -1,14 +1,18 @@
 //Exercício 1 - Captura e Exibição de Dados
 import { useState } from "react";
+let id = 0;
 
 const GerenciadorCredenciais = () => {
   const [usuario, setUsuario] = useState("");
   const [senha, setSenha] = useState("");
+  const [listaCredenciais, setListaCredenciais] = useState([]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setListaCredenciais((prev) => [...prev, { id, usuario, senha }]);
     setUsuario("");
     setSenha("");
+    id += 1;
   };
 
   return (
@@ -34,6 +38,16 @@ const GerenciadorCredenciais = () => {
       </form>
       <div>Usuário: {usuario}</div>
       <div>Senha: {senha}</div>
+      <ul>
+        {listaCredenciais.map((item) => {
+          return (
+            <li key={item.id}>
+              Usuário: {item.usuario} Senha: {item.senha}
+              {console.log(item.id)}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 };
