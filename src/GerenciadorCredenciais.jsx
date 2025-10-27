@@ -5,9 +5,15 @@ const GerenciadorCredenciais = () => {
   const [usuario, setUsuario] = useState("");
   const [senha, setSenha] = useState("");
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setUsuario("");
+    setSenha("");
+  };
+
   return (
     <div>
-      <form action="">
+      <form action="" onSubmit={handleSubmit}>
         <label htmlFor="user">Usuário</label>
         <input
           type="text"
@@ -24,6 +30,7 @@ const GerenciadorCredenciais = () => {
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
         />
+        <button>Salvar Credencial</button>
       </form>
       <div>Usuário: {usuario}</div>
       <div>Senha: {senha}</div>
