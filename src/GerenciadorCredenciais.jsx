@@ -48,9 +48,12 @@ const GerenciadorCredenciais = () => {
         {listaCredenciais.map((item) => {
           return (
             <li key={item.id}>
-              Usuário: {item.usuario}
-              <ItemCredencial senha={item.senha} />
-              <button onClick={() => removeCredential(item.id)}>Excluir</button>
+              <ItemCredencial
+                senha={item.senha}
+                usuario={item.usuario}
+                removeCredential={removeCredential}
+                id={item.id}
+              />
             </li>
           );
         })}
