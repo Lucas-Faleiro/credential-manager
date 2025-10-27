@@ -1,5 +1,6 @@
 //Exercício 1 - Captura e Exibição de Dados
 import { useState } from "react";
+import ItemCredencial from "./ItemCredencial";
 let id = 0;
 
 const GerenciadorCredenciais = () => {
@@ -47,7 +48,8 @@ const GerenciadorCredenciais = () => {
         {listaCredenciais.map((item) => {
           return (
             <li key={item.id}>
-              Usuário: {item.usuario} Senha: {item.senha}
+              Usuário: {item.usuario}
+              <ItemCredencial senha={item.senha} />
               <button onClick={() => removeCredential(item.id)}>Excluir</button>
             </li>
           );
