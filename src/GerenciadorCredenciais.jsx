@@ -15,6 +15,11 @@ const GerenciadorCredenciais = () => {
     id += 1;
   };
 
+  const removeCredential = (id) => {
+    const novaLista = listaCredenciais.filter((item) => item.id !== id);
+    setListaCredenciais(novaLista);
+  };
+
   return (
     <div>
       <form action="" onSubmit={handleSubmit}>
@@ -43,7 +48,7 @@ const GerenciadorCredenciais = () => {
           return (
             <li key={item.id}>
               Usuário: {item.usuario} Senha: {item.senha}
-              {console.log(item.id)}
+              <button onClick={() => removeCredential(item.id)}>Excluir</button>
             </li>
           );
         })}
